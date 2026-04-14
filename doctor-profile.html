@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DoctorHub | Doctor Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body data-page="doctor-profile" class="page-shell">
+  <div class="loading-screen" id="loadingScreen">
+    <div class="text-center">
+      <div class="pulse-loader mx-auto mb-3"></div>
+      <div class="fw-semibold text-secondary-emphasis">Loading doctor profile</div>
+    </div>
+  </div>
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <span class="brand-badge"><i class="fa-solid fa-stethoscope"></i></span>
+        DoctorHub
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="find-doctors.html">Find Doctors</a></li>
+          <li class="nav-item"><a class="nav-link" href="find-doctors.html#appointments-preview">Appointments</a></li>
+          <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+        </ul>
+        <a class="btn btn-outline-primary px-4" href="dashboard.html">Login</a>
+      </div>
+    </div>
+  </nav>
+  <main class="section-space" style="padding-top: 140px;">
+    <div class="container">
+      <div class="profile-panel p-4 p-lg-5">
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-4">
+            <img id="profileImage" class="profile-photo-lg" src="" alt="Doctor profile photo">
+          </div>
+          <div class="col-lg-8">
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <span class="chip"><i class="fa-solid fa-circle-check"></i> Verified Doctor</span>
+              <span class="chip"><i class="fa-solid fa-award"></i> Top Rated Specialist</span>
+            </div>
+            <h1 id="profileName" class="fw-bold mb-2"></h1>
+            <p id="profileSpecialty" class="text-muted fs-5 mb-3"></p>
+            <div class="d-flex flex-wrap gap-2 mb-4" id="profileMeta"></div>
+            <div class="row g-3 mb-4">
+              <div class="col-md-4">
+                <div class="dashboard-card p-3 h-100">
+                  <small class="text-muted d-block mb-1">Qualification</small>
+                  <div id="profileQualification" class="fw-bold"></div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="dashboard-card p-3 h-100">
+                  <small class="text-muted d-block mb-1">Experience</small>
+                  <div id="profileExperience" class="fw-bold"></div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="dashboard-card p-3 h-100">
+                  <small class="text-muted d-block mb-1">Consultation Fee</small>
+                  <div id="profileFee" class="fw-bold"></div>
+                </div>
+              </div>
+            </div>
+            <div class="mb-4">
+              <h4 class="fw-bold">About</h4>
+              <p id="profileAbout" class="text-muted mb-0"></p>
+            </div>
+            <div class="mb-4">
+              <h4 class="fw-bold">Available Timings</h4>
+              <div id="profileSchedule" class="d-flex flex-wrap"></div>
+            </div>
+            <button class="btn btn-primary px-4 py-3 book-appointment-btn" id="profileBookBtn">Book Appointment</button>
+          </div>
+        </div>
+      </div>
+      <section class="section-space pb-0">
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <div class="profile-panel p-4">
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                  <span class="chip mb-2"><i class="fa-solid fa-star"></i> Ratings and Reviews</span>
+                  <h3 class="fw-bold mb-0">Patient feedback</h3>
+                </div>
+                <div class="text-end">
+                  <div id="profileReviewScore" class="fw-bold fs-3"></div>
+                  <div id="profileReviewStars" class="rating-stars"></div>
+                </div>
+              </div>
+              <div id="reviewsList" class="row g-3"></div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="profile-panel p-4">
+              <span class="chip mb-3"><i class="fa-solid fa-pen"></i> Add Review</span>
+              <form id="reviewForm">
+                <div class="mb-3">
+                  <label class="form-label">Your Name</label>
+                  <input id="reviewerName" type="text" class="form-control" placeholder="Enter your name" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Rating</label>
+                  <div class="review-form-stars" id="reviewStarsInput"></div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Comment</label>
+                  <textarea id="reviewComment" class="form-control" rows="4" placeholder="Share your experience" required></textarea>
+                </div>
+                <button class="btn btn-primary w-100" type="submit">Submit Review</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-0 p-4 pb-0">
+          <div>
+            <h5 class="modal-title fw-bold">Book Appointment</h5>
+            <p class="text-muted mb-0 small" id="bookingDoctorName">Choose date and time</p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="bookingForm" class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Select Date</label>
+              <input type="date" class="form-control" id="bookingDate" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Select Time</label>
+              <select class="form-select" id="bookingTime" required></select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Patient Name</label>
+              <input type="text" class="form-control" id="patientName" placeholder="Enter patient name" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Phone Number</label>
+              <input type="tel" class="form-control" id="patientPhone" placeholder="Enter phone number" required>
+            </div>
+            <div class="col-12 d-none" id="bookingSuccessWrapper">
+              <div class="success-banner">Appointment Booked Successfully (Demo)</div>
+            </div>
+            <div class="col-12 d-grid pt-2">
+              <button class="btn btn-primary py-3" type="submit">Confirm Booking</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
